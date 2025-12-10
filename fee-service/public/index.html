@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Processing - University System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-dollar-sign"></i>
+                <span>Fee Processing</span>
+            </div>
+            <div class="nav-actions">
+                <span id="userInfo"></span>
+                <button class="btn btn-primary" id="addFeeBtn">
+                    <i class="fas fa-plus"></i> Add Fee
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalRecords">0</h3>
+                        <p>Total Records</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="paidFees">0</h3>
+                        <p>Paid</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingFees">0</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-red">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="overdueFees">0</h3>
+                        <p>Overdue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Cards -->
+            <div class="revenue-grid">
+                <div class="revenue-card">
+                    <h4>Total Amount</h4>
+                    <h2 id="totalAmount">$0</h2>
+                </div>
+                <div class="revenue-card">
+                    <h4>Total Paid</h4>
+                    <h2 id="totalPaid" class="text-success">$0</h2>
+                </div>
+                <div class="revenue-card">
+                    <h4>Total Pending</h4>
+                    <h2 id="totalPending" class="text-danger">$0</h2>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by student ID or name...">
+                </div>
+                <div class="filters">
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="paid">Paid</option>
+                        <option value="partial">Partial</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                    <select id="feeTypeFilter">
+                        <option value="">All Fee Types</option>
+                        <option value="Tuition">Tuition</option>
+                        <option value="Library">Library</option>
+                        <option value="Lab">Lab</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Hostel">Hostel</option>
+                        <option value="Examination">Examination</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Fees Table -->
+            <div class="table-container">
+                <table class="fees-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Fee Type</th>
+                            <th>Semester</th>
+                            <th>Amount</th>
+                            <th>Paid</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feesTableBody">
+                        <tr>
+                            <td colspan="9" class="text-center">Loading fees...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Fee Modal -->
+    <div id="feeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Fee</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="feeForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Student ID *</label>
+                        <input type="text" id="studentId" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student Name *</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Semester *</label>
+                        <input type="text" id="semester" required placeholder="e.g., Fall 2024">
+                    </div>
+                    <div class="form-group">
+                        <label>Fee Type *</label>
+                        <select id="feeType" required>
+                            <option value="">Select Fee Type</option>
+                            <option value="Tuition">Tuition</option>
+                            <option value="Library">Library</option>
+                            <option value="Lab">Lab</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Hostel">Hostel</option>
+                            <option value="Examination">Examination</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount *</label>
+                        <input type="number" id="amount" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date *</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Description</label>
+                        <textarea id="description" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Save Fee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Process Payment</h2>
+                <span class="close" id="closePayment">&times;</span>
+            </div>
+            <div id="paymentInfo" class="payment-info"></div>
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label>Payment Amount *</label>
+                    <input type="number" id="paymentAmount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method *</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Online Payment">Online Payment</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelPayment">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Process Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Fee Modal -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Fee Details</h2>
+                <span class="close" id="closeViewModal">&times;</span>
+            </div>
+            <div id="feeDetails"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
